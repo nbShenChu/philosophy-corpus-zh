@@ -18,8 +18,10 @@ jobs:
         run: |
           ls -lh philosophy-corpus-zh.zip
           unzip -tq philosophy-corpus-zh.zip | tail -1
-      - name: Create release and upload asset
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create v1.0.0 philosophy-corpus-zh.zip --title "哲学思辨语料包 v1.0.0" --notes "中文哲学思辨、辩论逻辑与通用对话语料包（仅语料与 README，不含模型权重）。ZIP 内约 597MB 解压内容，11 个子目录。部分现代译本与电子书可能受版权保护，仅供个人学习研究，请勿商用或公开再分发。"
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 哲学思辨语料包 v1.0.0
+          body: 中文哲学思辨、辩论逻辑与通用对话语料包（仅语料与 README，不含模型权重）。ZIP 解压后约 597MB，共 371 个文件、11 个子目录。部分现代译本与电子书可能受版权保护，仅供个人学习研究，请勿商用或公开再分发。
+          files: philosophy-corpus-zh.zip
